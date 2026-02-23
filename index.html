@@ -16,16 +16,42 @@
     <p>Đây là Telegram Mini App đầu tiên của bạn.</p>
     
     <button onclick="showAlert()">Bấm vào đây!</button>
+    <button onclick="showPopup()">Nhận quà tặng ngay!</button>
 
     <script>
         // Khởi tạo Telegram Web App
         const tele = window.Telegram.WebApp;
         tele.ready(); // Báo cho Telegram biết app đã sẵn sàng
-
-        function showAlert() {
-            tele.showAlert("Chào mừng bạn đến với ntb_2004bot!");
+        // DÁN LỆNH TỰ ĐỘNG HIỆN QUẢNG CÁO TẠI ĐÂY
+        show_10643618({
+          type: 'inApp',
+          inAppSettings: {
+            frequency: 2, // Hiện 2 quảng cáo
+            capping: 0.1, // Trong vòng 6 phút
+            interval: 30, // Cách nhau 30 giây
+            timeout: 5,   // Hiện sau 5 giây khi vừa mở app
+            everyPage: false
+          }
+        });
+       function showAlert() {
+            // Gọi quảng cáo từ Monetag
+            show_10643618().then(() => {
+                // Hiển thị thông báo SAU KHI người dùng xem xong quảng cáo
+                tele.showAlert("Cảm ơn bạn! Bạn đã xem xong quảng cáo và nhận được thưởng.");
+            });
+        }
+        function showPopup() {
+            // Gọi quảng cáo Rewarded Popup từ Monetag
+            show_10643618('pop').then(() => {
+                // Thưởng cho người dùng sau khi xem xong
+                tele.showAlert("Chúc mừng! Bạn đã nhận quà từ Popup.");
+            }).catch(e => {
+                // Xử lý khi có lỗi tải quảng cáo
+                console.error("Lỗi Popup:", e);
+            });
         }
     </script>
 </body>
 
 </html>
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Mini App</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script> <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background-color: #f4f4f4; }
+        button { padding: 10px 20px; background: #0088cc; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Chào Bảo! 👋</h1>
+    <p>Đây là Telegram Mini App đầu tiên của bạn.</p>
+    
+    <button onclick="showAlert()">Bấm vào đây!</button>
+
+    <script>
+        // Khởi tạo Telegram Web App
+        const tele = window.Telegram.WebApp;
+        tele.ready(); // Báo cho Telegram biết app đã sẵn sàng
+
+        function showAlert() {
+            tele.showAlert("Chào mừng bạn đến với ntb_2004bot!");
+        }
+    </script>
+</body>
+</html>
